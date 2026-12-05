@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dron Simulator — пісочниця з живим містом і руйнуванням (v1.3)</title>
-<meta name="description" content="Dron Simulator v1.3: оновлення вже у грі! Будинок новин, будівництво апаратів, живе місто, зимова атмосфера та фізика руйнувань для ПК та Android.">
+<title>Dron Simulator — пісочниця з літальними апаратами та руйнуванням (v1.3)</title>
+<meta name="description" content="Dron Simulator v1.3: оновлення вже у грі! Будинок новин, будівництво літальних апаратів, зимова атмосфера та фізика руйнувань для ПК та Android.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
 :root{
   --bg:#12100e; --bg2:#1b1815; --ink:#f3ece2; --mute:#b0a699;
   --fire:#ff5a1f; --amber:#ffb627; --steel:#6fa8c7; --ok:#38d399;
-  --frost:#b8ecff; --ice:#68c8f8;
+  --frost:#b8ecff; --ice:#68c8f8; --tg:#2aabee;
   --display:'Unbounded','Arial Black',sans-serif;
   --body:'Manrope',system-ui,sans-serif;
   color-scheme:dark;
@@ -118,7 +118,15 @@ nav .links a:hover::after{width:100%}
 .btn.ghost:hover{border-color:var(--amber);background:rgba(255,182,39,.12);box-shadow:none}
 .btn.danger{background:rgba(239,68,68,.16);color:#fca5a5;border:1px solid rgba(239,68,68,.35);box-shadow:none}
 .btn.danger:hover{background:rgba(239,68,68,.28);box-shadow:none}
-.btn svg{width:20px;height:20px}
+.btn.tg-btn{
+  background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;
+  box-shadow:0 6px 24px rgba(42,171,238,.35);
+}
+.btn.tg-btn:hover{
+  box-shadow:0 12px 32px rgba(42,171,238,.52);
+}
+.btn svg{width:20px;height:20px;flex-shrink:0}
+.btn.sm svg{width:16px;height:16px}
 .btn::after{
   content:"";position:absolute;top:-40%;left:-60%;width:42%;height:180%;
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.48),transparent);
@@ -133,6 +141,41 @@ nav .links a:hover::after{width:100%}
   display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;
   background:rgba(56,211,153,.14);border:1px solid rgba(56,211,153,.35);color:var(--ok);font-size:.8rem;font-weight:700
 }
+
+/* ВИРИНАЮЧИЙ / ПЛАВАЮЧИЙ ВІДЖЕТ ТЕЛЕГРАМУ */
+.tg-float-wrap{
+  position:fixed;right:20px;bottom:20px;z-index:75;
+  display:flex;flex-direction:column;align-items:flex-end;gap:10px;
+}
+.tg-popup{
+  background:rgba(24,22,20,.96);backdrop-filter:blur(12px);
+  border:1px solid rgba(42,171,238,.45);border-radius:18px;padding:12px 15px;
+  max-width:265px;box-shadow:0 14px 36px rgba(0,0,0,.55),0 0 24px rgba(42,171,238,.18);
+  opacity:0;transform:translateY(14px) scale(.95);pointer-events:none;
+  transition:opacity .32s ease,transform .32s cubic-bezier(.2,.9,.2,1);
+}
+.tg-popup.show{
+  opacity:1;transform:translateY(0) scale(1);pointer-events:auto;
+}
+.tg-popup-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.tg-popup-tag{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#7dd3fc}
+.tg-popup-x{background:none;border:0;color:var(--mute);font-size:1.1rem;line-height:1;cursor:pointer;padding:0 2px}
+.tg-popup-x:hover{color:#fff}
+.tg-popup p{font-size:.82rem;color:var(--mute);line-height:1.42}
+.tg-popup p b{color:var(--ink)}
+
+.tg-float-btn{
+  display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;
+  background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;font-weight:700;font-size:.9rem;
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 10px 28px rgba(2,132,199,.45);
+  transition:transform .25s cubic-bezier(.2,.9,.2,1),box-shadow .25s;
+}
+.tg-float-btn:hover{
+  transform:translateY(-3px) scale(1.03);
+  box-shadow:0 14px 36px rgba(56,189,248,.6);
+}
+.tg-float-btn svg{width:20px;height:20px;flex-shrink:0}
 
 /* HERO */
 .hero{
@@ -273,7 +316,7 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.75rem,4.8vw,3.1r
 .f-list li{position:relative;padding-left:18px}
 .f-list li::before{content:"✦";position:absolute;left:0;color:var(--amber);font-size:.76rem;top:2px}
 
-/* КОНСТРУКТОР АПАРАТІВ В 1.3 (ІНТЕРАКТИВНИЙ МОДУЛЬ) */
+/* КОНСТРУКТОР ЛІТАЛЬНИХ АПАРАТІВ В 1.3 (ІНТЕРАКТИВНИЙ МОДУЛЬ) */
 .builder-box{
   margin-top:26px;background:var(--bg2);border:1px solid rgba(255,182,39,.24);
   border-radius:24px;padding:26px;display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;
@@ -403,7 +446,7 @@ body.is-admin .del-btn{display:inline-flex}
   box-shadow:0 0 8px var(--fire);animation:pulseDot 1.1s ease-in-out infinite;
 }
 
-/* VEHICLES + ІНТЕРАКТИВНИЙ РЕЖИМ ГАРАЖА */
+/* АНГАР ЛІТАЛЬНИХ АПАРАТІВ + ІНТЕРАКТИВНИЙ РЕЖИМ */
 .garage-modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .mode-btn{
   border:1px solid rgba(255,255,255,.14);background:var(--bg2);color:var(--mute);padding:8px 15px;
@@ -416,35 +459,22 @@ body.is-admin .del-btn{display:inline-flex}
 }
 .garage-banner b{color:var(--amber)}
 
-.garage{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.garage{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
 .veh{
   background:var(--bg2);border-radius:18px;padding:26px 20px;text-align:center;border:1px solid rgba(255,255,255,.06);
   transition:transform .35s,border-color .35s,box-shadow .35s,opacity .35s
 }
 .veh:hover{transform:translateY(-8px) rotate(-1deg);border-color:var(--amber)}
 .veh svg{width:100%;height:64px;stroke:var(--amber);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
-.veh h3{font-family:var(--display);font-size:.95rem;margin-bottom:6px}
+.veh h3{font-family:var(--display);font-size:.98rem;margin-bottom:6px}
 .veh p{font-size:.88rem;color:var(--mute)}
 .veh svg .wh{transform-box:fill-box;transform-origin:center}
 .veh:hover svg .wh{animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* CITY */
+/* CITY (ПОВІТРЯНИЙ ПРОСТІР НАД МІСТОМ) */
 .city{background:var(--bg2);border-radius:24px;padding:26px;position:relative;overflow:hidden;aspect-ratio:4/3;border:1px solid rgba(255,255,255,.07)}
-.road{position:absolute;left:0;right:0;bottom:22%;height:16%;background:#0e0c0a}
-.road:after{
-  content:"";position:absolute;left:0;right:0;top:48%;height:3px;
-  background:repeating-linear-gradient(90deg,var(--amber) 0 24px,transparent 24px 48px);animation:lane 1s linear infinite
-}
-@keyframes lane{to{background-position:48px 0}}
-.car{
-  position:absolute;bottom:calc(22% + 3.2%);width:46px;height:18px;border-radius:6px 10px 4px 4px;
-  background:var(--steel);animation:drive linear infinite
-}
-.car:nth-of-type(2){background:var(--fire);animation-duration:7s;bottom:calc(22% + 8%);animation-direction:reverse}
-.car:nth-of-type(3){background:var(--amber);animation-duration:11s}
-@keyframes drive{from{left:-60px}to{left:105%}}
-.bld{position:absolute;bottom:38%;width:12%;background:#2a231d;border-radius:4px 4px 0 0}
+.bld{position:absolute;bottom:0;width:13%;background:#2a231d;border-radius:4px 4px 0 0}
 .bld.news-tower{
   border-top:5px solid var(--amber);
   box-shadow:0 -4px 18px rgba(255,182,39,.35);
@@ -455,8 +485,32 @@ body.is-admin .del-btn{display:inline-flex}
   animation:lights 3s steps(2) infinite
 }
 @keyframes lights{50%{opacity:.35}}
-.person{position:absolute;bottom:20%;width:6px;height:6px;border-radius:50%;background:var(--ink);animation:walk 14s linear infinite}
-@keyframes walk{from{left:-2%}to{left:102%}}
+.air-drone{
+  position:absolute;top:24%;left:-60px;width:36px;height:14px;border-radius:999px;
+  background:linear-gradient(90deg,var(--amber),var(--fire));
+  box-shadow:0 0 16px rgba(255,182,39,.55);
+  animation:flyAcross 8.5s linear infinite;
+}
+.air-drone::before,.air-drone::after{
+  content:"";position:absolute;top:-5px;width:12px;height:3px;border-radius:999px;background:var(--frost);
+  animation:rotorBuzz .14s linear infinite;
+}
+.air-drone::before{left:2px}
+.air-drone::after{right:2px}
+.air-drone.uav-2{
+  top:38%;background:linear-gradient(90deg,var(--frost),var(--steel));
+  box-shadow:0 0 16px rgba(184,236,255,.45);
+  animation-duration:12s;animation-delay:-4s;
+}
+@keyframes flyAcross{
+  0%{left:-50px;transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+  100%{left:108%;transform:translateY(4px)}
+}
+@keyframes rotorBuzz{
+  0%,100%{transform:scaleX(1)}
+  50%{transform:scaleX(.35)}
+}
 
 /* DESTRUCTION */
 .destroy{background:radial-gradient(ellipse at 50% 100%,#2a1308,var(--bg))}
@@ -490,7 +544,8 @@ body.is-admin .del-btn{display:inline-flex}
 
 /* DOWNLOAD */
 .final{text-align:center;background:linear-gradient(180deg,var(--bg),#241208)}
-.final .btn{margin-top:24px;font-size:1.15rem;padding:18px 38px;animation:beat 2.4s ease-in-out infinite}
+.final-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;margin-top:24px}
+.final .btn.dl-pulse{font-size:1.15rem;padding:18px 38px;animation:beat 2.4s ease-in-out infinite}
 @keyframes beat{50%{transform:scale(1.06)}}
 footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;border-top:1px solid rgba(255,255,255,.06)}
 
@@ -527,11 +582,6 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
   0%,100%{transform:translateY(0px) rotate(0deg)}
   50%{transform:translateY(-6px) rotate(1.2deg)}
 }
-@keyframes carSkid{
-  0%,100%{transform:translateY(0) rotate(0deg)}
-  25%{transform:translateY(-1.5px) rotate(-0.8deg)}
-  75%{transform:translateY(1px) rotate(0.8deg)}
-}
 body.winter-mode{
   background:
     radial-gradient(circle at 18% 8%, rgba(104,200,248,.12), transparent 36%),
@@ -566,13 +616,6 @@ body.winter-mode .bld{
   background:linear-gradient(180deg, #2d3844, #1b222a);border-top:5px solid #e6f6ff;
   box-shadow:0 -3px 12px rgba(184,236,255,.22);
 }
-body.winter-mode .road{
-  background:linear-gradient(180deg, #1b242d, #11171d);border-top:2px solid rgba(225,246,255,.45);
-}
-body.winter-mode .road:after{
-  background:repeating-linear-gradient(90deg, #9be2ff 0 22px, transparent 22px 48px);opacity:.75;
-}
-body.winter-mode .car{animation:drive linear infinite, carSkid 1.6s ease-in-out infinite}
 body.winter-mode .veh{
   background:linear-gradient(170deg, rgba(184,236,255,.06), var(--bg2) 48%);
   border-color:rgba(184,236,255,.14);
@@ -589,7 +632,7 @@ body.winter-mode .wall b{
 }
 
 @media(max-width:960px){
-  .v13-grid,.news-grid{grid-template-columns:1fr}
+  .v13-grid,.news-grid,.garage{grid-template-columns:1fr}
   .builder-box{grid-template-columns:1fr}
   .admin-form{grid-template-columns:1fr}
 }
@@ -597,14 +640,15 @@ body.winter-mode .wall b{
   nav .links{display:none}
   .winter-badge{display:none}
   .split{grid-template-columns:1fr}.split.flip .text{order:0}
-  .garage{grid-template-columns:repeat(2,1fr)}
   .stats{gap:20px 10px}.stats span{font-size:.8rem}
 }
 @media(max-width:480px){
   .opts{grid-template-columns:1fr}
   .btn{padding:12px 18px}
-  .nav-actions .btn.sm{padding:7px 12px;font-size:.78rem}
+  .nav-actions .btn.sm{padding:7px 11px;font-size:.78rem}
   .ticker-slide{font-size:.78rem}
+  .tg-float-wrap{right:12px;bottom:12px}
+  .tg-float-btn{padding:10px 14px;font-size:.82rem}
 }
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -621,13 +665,17 @@ body.winter-mode .wall b{
   <div class="links">
     <a href="#v13-update">Нове в 1.3</a>
     <a href="#news">Новини v1.3</a>
-    <a href="#tech">Техніка</a>
-    <a href="#city">Місто</a>
+    <a href="#tech">Апарати</a>
+    <a href="#city">Повітряний простір</a>
     <a href="#physics">Руйнування</a>
   </div>
   <div class="nav-actions">
     <span class="winter-badge">⚡ ПАТЧ 1.3</span>
     <span class="auth-pill" id="admin-badge" style="display:none">ADMIN</span>
+    <a class="btn sm tg-btn" href="https://t.me/dron_simulator" target="_blank" rel="noopener noreferrer" aria-label="Наш Телеграм">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+      Наш Телеграм
+    </a>
     <button class="btn sm winter-toggle" id="winter-toggle" type="button">❄ Зима: УВІМК</button>
     <button class="btn sm ghost" id="auth-btn" type="button">Авторизація</button>
     <button class="btn sm" data-dl type="button">Завантажити v1.3</button>
@@ -639,16 +687,31 @@ body.winter-mode .wall b{
   <div class="ticker-inner">
     <span class="ticker-badge"><i></i>ОНОВЛЕННЯ 1.3</span>
     <div class="ticker-viewport">
-      <div class="ticker-slide active" data-slide><b>БУДИНОК НОВИН У МІСТІ:</b> у відкритому світі з'явився власний медіацентр зі свіжими зведеннями, брифінгами та подіями!</div>
-      <div class="ticker-slide" data-slide><b>БУДІВНИЦТВО АПАРАТІВ:</b> збирай власні дрони та бойові машини — комбінуй рами, двигуни й модулі під свій стиль польоту!</div>
-      <div class="ticker-slide" data-slide><b>ЖИВЕ МІСТО ТА ФІЗИКА 1.3:</b> ще більше руху на вулицях, динамічні події та плавніший відгук на ПК й Android!</div>
-      <div class="ticker-slide" data-slide><b>РЕЛІЗ 1.3 ВЖЕ ДОСТУПНИЙ:</b> тисни «Завантажити v1.3», тестуй новий Будинок новин і збирай свій перший кастомний апарат!</div>
+      <div class="ticker-slide active" data-slide><b>БУДИНОК НОВИН У МІСТІ:</b> у відкритому небі та місті з'явився власний медіацентр зі свіжими зведеннями та подіями!</div>
+      <div class="ticker-slide" data-slide><b>БУДІВНИЦТВО ЛІТАЛЬНИХ АПАРАТІВ:</b> збирай власні дрони, БПЛА та літаки — комбінуй рами, гвинти й модулі під свій стиль польоту!</div>
+      <div class="ticker-slide" data-slide><b>ЛИШЕ ЛІТАЛЬНІ АПАРАТИ:</b> фокус на польотах, маневрах, повітряних ударах і руйнуваннях у зимовому місті!</div>
+      <div class="ticker-slide" data-slide><b>РЕЛІЗ 1.3 ВЖЕ ДОСТУПНИЙ:</b> тисни «Завантажити v1.3» або залітай у <b>Наш Телеграм</b> (t.me/dron_simulator)!</div>
     </div>
     <div class="ticker-controls">
       <button class="ticker-nav" id="ticker-prev" type="button" aria-label="Попереднє оголошення">‹</button>
       <button class="ticker-nav" id="ticker-next" type="button" aria-label="Наступне оголошення">›</button>
     </div>
   </div>
+</div>
+
+<!-- ВИРИНАЮЧИЙ ВІДЖЕТ НАШ ТЕЛЕГРАМ -->
+<div class="tg-float-wrap" id="tg-float-wrap">
+  <div class="tg-popup" id="tg-popup" role="dialog" aria-label="Наш Телеграм">
+    <div class="tg-popup-top">
+      <span class="tg-popup-tag">✈ Спільнота v1.3</span>
+      <button class="tg-popup-x" id="tg-popup-close" type="button" aria-label="Сховати підказку">&times;</button>
+    </div>
+    <p>Свіжі патчі, тести нових літальних апаратів і анонси в <b>Наш Телеграм</b> — <code>t.me/dron_simulator</code>.</p>
+  </div>
+  <a class="tg-float-btn" href="https://t.me/dron_simulator" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+    <span>Наш Телеграм</span>
+  </a>
 </div>
 
 <header class="hero" id="top">
@@ -663,18 +726,22 @@ body.winter-mode .wall b{
       <span style="--i:0">D</span><span style="--i:1">r</span><span style="--i:2">o</span><span style="--i:3">n</span><span style="--i:4">&nbsp;</span>
       <span class="acc" style="--i:5">S</span><span class="acc" style="--i:6">i</span><span class="acc" style="--i:7">m</span><span class="acc" style="--i:8">u</span><span class="acc" style="--i:9">l</span><span class="acc" style="--i:10">a</span><span class="acc" style="--i:11">t</span><span class="acc" style="--i:12">o</span><span class="acc" style="--i:13">r</span>
     </h1>
-    <p class="lead">Оновлення 1.3 вже тут! Відкривай Будинок новин у живому місті, збирай кастомні апарати під власні задачі та влаштовуй видовищні руйнування у зимовій пісочниці.</p>
+    <p class="lead">Оновлення 1.3 вже тут! Відкривай Будинок новин у місті, збирай кастомні літальні апарати під власні задачі та влаштовуй видовищні руйнування у зимовому небі.</p>
     <div class="cta">
       <button class="btn" data-dl type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
         Завантажити v1.3
       </button>
+      <a class="btn tg-btn" href="https://t.me/dron_simulator" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+        Наш Телеграм
+      </a>
       <a class="btn ghost" href="#v13-update">Розбір оновлення 1.3</a>
     </div>
     <div class="chips">
       <span class="v13-chip">⚡ Патч 1.3 • Нові механіки</span>
       <span>🏢 Будинок новин</span>
-      <span>🛠 Будівництво апаратів</span>
+      <span>✈ Лише літальні апарати</span>
       <span>ПК • Android</span>
     </div>
   </div>
@@ -686,13 +753,13 @@ body.winter-mode .wall b{
     <div class="v13-header-bar reveal">
       <div>
         <h2>Що нового в оновленні 1.3</h2>
-        <p class="sub">Ми розбили великий апдейт 1.3 на ключові напрямки, щоб ти одразу бачив, як змінився світ гри, збірка техніки та щоденний екшн.</p>
+        <p class="sub">Ми розбили великий апдейт 1.3 на ключові напрямки, щоб ти одразу бачив, як змінився світ гри, збірка літальних апаратів та повітряний екшн.</p>
       </div>
       <div class="v13-tabs" role="group" aria-label="Фільтр напрямків оновлення 1.3">
         <button class="v13-tab active" data-v13-filter="all" type="button">Усе в 1.3</button>
         <button class="v13-tab" data-v13-filter="news-house" type="button">Будинок новин</button>
         <button class="v13-tab" data-v13-filter="builder" type="button">Будівництво апаратів</button>
-        <button class="v13-tab" data-v13-filter="world" type="button">Місто та фізика</button>
+        <button class="v13-tab" data-v13-filter="world" type="button">Небо та фізика</button>
       </div>
     </div>
 
@@ -704,57 +771,57 @@ body.winter-mode .wall b{
           <span class="f-pill hot">Нова локація 1.3</span>
         </div>
         <h3>Будинок новин у серці міста</h3>
-        <p>Повноцінний медіацентр і точка активності, де місто ділиться подіями, терміновими зведеннями та місіями прямо під час гри.</p>
+        <p>Повноцінний медіацентр і точка активності, де місто ділиться подіями, терміновими зведеннями та цілями прямо під час польотів.</p>
         <ul class="f-list">
           <li><strong>Свіжі зведення:</strong> регулярні оновлення ситуації у районах, погоді та подіях.</li>
-          <li><strong>Орієнтир у світі:</strong> впізнавана будівля з підсвіткою, куди зручно прилетіти чи під'їхати.</li>
-          <li><strong>Зв'язок із містом:</strong> події у Будинку новин підказують, де кипить найгарячіший рух.</li>
+          <li><strong>Орієнтир з повітря:</strong> впізнавана будівля з підсвіткою, до якої зручно підлетіти на будь-якому апараті.</li>
+          <li><strong>Зв'язок із подіями:</strong> зведення Будинку новин підказують, де відбуваються найгарячіші вильоти.</li>
         </ul>
       </article>
 
-      <!-- КАРТКА 2: БУДІВНИЦТВО АПАРАТІВ -->
+      <!-- КАРТКА 2: БУДІВНИЦТВО ЛІТАЛЬНИХ АПАРАТІВ -->
       <article class="feature-card reveal" data-v13-cat="builder">
         <div class="f-top">
           <div class="f-icon" aria-hidden="true">🛠</div>
           <span class="f-pill hot">Конструктор 1.3</span>
         </div>
-        <h3>Будівництво апаратів</h3>
-        <p>Збирай власну техніку під свій стиль: комбінуй рами, силові установки та модулі корисного навантаження без зайвої рутини.</p>
+        <h3>Будівництво літальних апаратів</h3>
+        <p>Збирай власні дрони, БПЛА та літаки під свій стиль: комбінуй рами, силові установки та модулі корисного навантаження.</p>
         <ul class="f-list">
-          <li><strong>Швидкі та важкі збірки:</strong> від маневрених розвідників до ударних платформ.</li>
-          <li><strong>Баланс маси й тяги:</strong> кожен модуль впливає на швидкість, висоту та стійкість.</li>
-          <li><strong>Миттєвий виліт у тест:</strong> зібрав конфігурацію й одразу перевірив у бою чи над містом.</li>
+          <li><strong>Швидкі та важкі апарати:</strong> від маневрених FPV-дронів до ударних літальних платформ.</li>
+          <li><strong>Баланс маси й тяги:</strong> кожен модуль впливає на швидкість, висоту та керованість у повітрі.</li>
+          <li><strong>Миттєвий виліт у тест:</strong> зібрав конфігурацію й одразу перевірив у небі над містом.</li>
         </ul>
       </article>
 
-      <!-- КАРТКА 3: МІСТО, ФІЗИКА ТА ОПТИМІЗАЦІЯ -->
+      <!-- КАРТКА 3: НЕБО, ФІЗИКА ТА ОПТИМІЗАЦІЯ -->
       <article class="feature-card reveal" data-v13-cat="world">
         <div class="f-top">
           <div class="f-icon" aria-hidden="true">❄</div>
-          <span class="f-pill">Світ і FPS</span>
+          <span class="f-pill">Політ і FPS</span>
         </div>
-        <h3>Живе зимове місто та фізика 1.3</h3>
-        <p>Продовження розвитку відкритого міста з акцентом на плавність кадрів, читабельність руйнувань та комфортне керування.</p>
+        <h3>Зимове небо та фізика 1.3</h3>
+        <p>Продовження розвитку гри з акцентом на плавність кадрів, читабельність руйнувань та комфортне керування літальними апаратами.</p>
         <ul class="f-list">
           <li><strong>Плавніший геймплей:</strong> оптимізація для стабільнішого FPS на ПК та смартфонах Android.</li>
-          <li><strong>Зимові умови:</strong> снігопади, контрастна архітектура та відчутна інерція на дорогах.</li>
-          <li><strong>Чистіші руйнування:</strong> краща поведінка уламків після вибухів і зіткнень.</li>
+          <li><strong>Зимові умови:</strong> снігопади, повітряні потоки та контрастна зимова панорама.</li>
+          <li><strong>Чистіші руйнування:</strong> краща поведінка уламків після авіаударів і зіткнень.</li>
         </ul>
       </article>
     </div>
 
-    <!-- ІНТЕРАКТИВНИЙ ПРОТОТИП ПІДБОРУ КОНФІГУРАЦІЇ АПАРАТА -->
+    <!-- ІНТЕРАКТИВНИЙ ПРОТОТИП ПІДБОРУ КОНФІГУРАЦІЇ ЛІТАЛЬНОГО АПАРАТА -->
     <div class="builder-box reveal" id="apparatus-builder">
       <div class="builder-controls">
-        <h3>Симулятор збірки апарата (v1.3 Preview)</h3>
-        <p>Поклікай по вузлах конструктора, щоб прикинути баланс свого апарата перед завантаженням оновлення 1.3.</p>
+        <h3>Симулятор збірки літального апарата (v1.3 Preview)</h3>
+        <p>Поклікай по вузлах конструктора, щоб прикинути баланс свого літального апарата перед завантаженням оновлення 1.3.</p>
 
         <div class="part-group">
-          <span class="part-label">1. Рама / Корпус</span>
+          <span class="part-label">1. Фюзеляж / Рама</span>
           <div class="part-pills" id="frame-pills">
             <button class="part-btn active" data-frame="scout" type="button">Легка FPV-рама</button>
-            <button class="part-btn" data-frame="cruiser" type="button">Універсальна платформа</button>
-            <button class="part-btn" data-frame="titan" type="button">Важка броне-рама</button>
+            <button class="part-btn" data-frame="cruiser" type="button">Крилата платформа</button>
+            <button class="part-btn" data-frame="titan" type="button">Важкий БПЛА-носій</button>
           </div>
         </div>
 
@@ -763,7 +830,7 @@ body.winter-mode .wall b{
           <div class="part-pills" id="drive-pills">
             <button class="part-btn active" data-drive="turbo" type="button">Турбо-гвинти</button>
             <button class="part-btn" data-drive="hybrid" type="button">Гібридний привід</button>
-            <button class="part-btn" data-drive="heavy" type="button">Високомоментна тяга</button>
+            <button class="part-btn" data-drive="heavy" type="button">Високотягова турбіна</button>
           </div>
         </div>
 
@@ -772,7 +839,7 @@ body.winter-mode .wall b{
           <div class="part-pills" id="payload-pills">
             <button class="part-btn active" data-payload="recon" type="button">Камера та ретранслятор</button>
             <button class="part-btn" data-payload="demo" type="button">Заряди руйнування</button>
-            <button class="part-btn" data-payload="storm" type="button">Штурмовий блок</button>
+            <button class="part-btn" data-payload="storm" type="button">Ударний блок</button>
           </div>
         </div>
       </div>
@@ -783,9 +850,9 @@ body.winter-mode .wall b{
           <span class="bp-code" id="bp-class">ШВИДКИЙ РОЗВІДНИК</span>
         </div>
         <div class="bp-bars">
-          <div class="bar-row"><span><span>Швидкість і маневр</span><b id="val-speed">92%</b></span><div class="bar-track"><div class="bar-fill" id="bar-speed" style="width:92%"></div></div></div>
+          <div class="bar-row"><span><span>Швидкість і маневр у повітрі</span><b id="val-speed">92%</b></span><div class="bar-track"><div class="bar-fill" id="bar-speed" style="width:92%"></div></div></div>
           <div class="bar-row"><span><span>Ударна міць</span><b id="val-power">54%</b></span><div class="bar-track"><div class="bar-fill" id="bar-power" style="width:54%"></div></div></div>
-          <div class="bar-row"><span><span>Живучість та стабільність</span><b id="val-armor">64%</b></span><div class="bar-track"><div class="bar-fill ice" id="bar-armor" style="width:64%"></div></div></div>
+          <div class="bar-row"><span><span>Живучість та стабільність польоту</span><b id="val-armor">64%</b></span><div class="bar-track"><div class="bar-fill ice" id="bar-armor" style="width:64%"></div></div></div>
         </div>
         <p class="bp-note" id="bp-desc">Ідеально для швидких обльотів над містом, маневрів між будівлями та оперативних вильотів до Будинку новин.</p>
       </div>
@@ -796,7 +863,7 @@ body.winter-mode .wall b{
 <section id="news" class="news-first">
   <div class="wrap">
     <h2 class="reveal">Новини та оновлення</h2>
-    <p class="sub reveal">Оновлення 1.3 у центрі уваги! Нижче — детальний опис змін v1.3, Будинку новин, будівництва апаратів і хроніка патчів.</p>
+    <p class="sub reveal">Оновлення 1.3 у центрі уваги! Нижче — детальний опис змін v1.3, Будинку новин, будівництва літальних апаратів і хроніка патчів.</p>
 
     <div class="news-top reveal">
       <div class="filters" role="group" aria-label="Фільтр новин">
@@ -857,25 +924,47 @@ body.winter-mode .wall b{
 
 <section id="tech">
   <div class="wrap">
-    <h2 class="reveal">Гараж і збірка апаратів</h2>
-    <p class="sub reveal">Від готових машин до кастомного будівництва апаратів у v1.3. Перемкни режим огляду, щоб підсвітити потрібну категорію.</p>
+    <h2 class="reveal">Ангар літальних апаратів</h2>
+    <p class="sub reveal">У грі представлені лише літальні апарати та їх збірка у v1.3. Перемкни режим огляду, щоб підсвітити потрібний клас апаратів.</p>
 
-    <div class="garage-modes reveal" role="group" aria-label="Режим огляду техніки">
-      <button class="mode-btn active" data-garage-mode="all" type="button">Увесь гараж</button>
+    <div class="garage-modes reveal" role="group" aria-label="Режим огляду літальних апаратів">
+      <button class="mode-btn active" data-garage-mode="all" type="button">Усі апарати</button>
       <button class="mode-btn" data-garage-mode="drones" type="button">Дрони та збірка (v1.3)</button>
-      <button class="mode-btn" data-garage-mode="winter" type="button">Зимова дорога</button>
-      <button class="mode-btn" data-garage-mode="heavy" type="button">Важкий знос</button>
+      <button class="mode-btn" data-garage-mode="wings" type="button">Літаки та БПЛА</button>
+      <button class="mode-btn" data-garage-mode="heavy" type="button">Ударні апарати</button>
     </div>
     <div class="garage-banner reveal" id="garage-banner">
-      <span><b>Режим: Увесь гараж.</b> Готова техніка та будівництво апаратів у версії 1.3 для ПК та Android.</span>
-      <span>Підказка: наведи на картку, щоб покрутити колеса та гвинти</span>
+      <span><b>Режим: Усі апарати.</b> Лише літальні апарати та їх будівництво у версії 1.3 для ПК та Android.</span>
+      <span>Підказка: наведи на картку, щоб запустити гвинти та ротори</span>
     </div>
 
     <div class="garage">
-      <div class="veh reveal" data-cat="winter"><svg viewBox="0 0 120 50"><path d="M8 34h104v-8l-16-4-10-10H48L34 22l-26 4z"/><circle class="wh" cx="34" cy="36" r="7"/><circle class="wh" cx="88" cy="36" r="7"/></svg><h3>Автомобілі</h3><p>Седани, позашляховики, спорткари та зимове зчеплення</p></div>
-      <div class="veh reveal" data-cat="winter heavy"><svg viewBox="0 0 120 50"><path d="M10 34V16h40v18m0-12h36l14 8v4H50"/><circle class="wh" cx="26" cy="38" r="6"/><circle class="wh" cx="68" cy="38" r="6"/><circle class="wh" cx="94" cy="38" r="6"/></svg><h3>Вантажівки</h3><p>Фури, самоскиди, автобуси та міжміські рейси</p></div>
-      <div class="veh reveal" data-cat="heavy"><svg viewBox="0 0 120 50"><rect x="14" y="30" width="92" height="12" rx="6"/><path d="M34 30v-10h32l8 10M66 20l30-10"/><circle class="wh" cx="26" cy="36" r="3"/><circle class="wh" cx="94" cy="36" r="3"/></svg><h3>Танки й броня</h3><p>Гусениці, башта, потужні гармати для каскадного зносу</p></div>
-      <div class="veh reveal" data-cat="drones"><svg viewBox="0 0 120 50"><path d="M12 28h60l14-8h22M72 28l-10 14M40 14h50M65 14v14"/><circle class="wh" cx="22" cy="36" r="6"/></svg><h3>Дрони й апарати</h3><p>FPV-дрони, БПЛА, літаки та гнучке будівництво апаратів у v1.3</p></div>
+      <div class="veh reveal" data-cat="drones">
+        <svg viewBox="0 0 120 50">
+          <path d="M24 16h72M36 26h48l-8 8H44zM60 16v10"/>
+          <circle class="wh" cx="24" cy="16" r="7"/>
+          <circle class="wh" cx="96" cy="16" r="7"/>
+        </svg>
+        <h3>FPV та квадрокоптери</h3>
+        <p>Маневрені дрони для стрімких прольотів, розвідки та точних маневрів</p>
+      </div>
+      <div class="veh reveal" data-cat="wings heavy">
+        <svg viewBox="0 0 120 50">
+          <path d="M14 28l34-10 46 8-36 6-26 8 8-14z"/>
+          <circle class="wh" cx="84" cy="26" r="5"/>
+        </svg>
+        <h3>Літаки та БПЛА</h3>
+        <p>Швидкісні літальні апарати з крилами для далеких вильотів і повітряних атак</p>
+      </div>
+      <div class="veh reveal" data-cat="drones heavy">
+        <svg viewBox="0 0 120 50">
+          <path d="M26 14h68M42 26h36l12 8H30zM60 14v12M48 34v6M72 34v6"/>
+          <circle class="wh" cx="26" cy="14" r="6"/>
+          <circle class="wh" cx="94" cy="14" r="6"/>
+        </svg>
+        <h3>Кастомні апарати v1.3</h3>
+        <p>Гнучке будівництво літальних апаратів із комбінуванням рам, тяги та модулів</p>
+      </div>
     </div>
   </div>
 </section>
@@ -883,12 +972,12 @@ body.winter-mode .wall b{
 <section id="city" style="background:var(--bg2)">
   <div class="wrap split">
     <div class="text">
-      <h2 class="reveal">Місто, яке живе без тебе</h2>
-      <p class="sub reveal">У версії 1.3 місто отримало ще більше життя та новий центр подій — Будинок новин, звідки зручно стежити за пульсом вулиць.</p>
+      <h2 class="reveal">Місто під твоїм небом</h2>
+      <p class="sub reveal">У версії 1.3 над містом з'явився новий орієнтир — Будинок новин, а польоти та руйнування відбуваються у живому зимовому оточенні.</p>
       <ul class="feat reveal">
-        <li><strong>Будинок новин і зведення.</strong> Нова міська точка, пов'язана з подіями та активностями в місті.</li>
-        <li><strong>Рух на дорогах.</strong> Автомобілі їдуть, пригальмовують і реагують на зимову дорогу та затори.</li>
-        <li><strong>Люди та атмосфера.</strong> Перехожі реагують на події, а день, ніч і зима змінюють настрій кварталів.</li>
+        <li><strong>Будинок новин і зведення.</strong> Нова міська точка з актуальними подіями та зведеннями прямо під час вильотів.</li>
+        <li><strong>Вільне небо над кварталами.</strong> Прокладай маршрути між будівлями, перевіряй маневреність і тримай курс у снігопад.</li>
+        <li><strong>Зимова атмосфера.</strong> Зміна освітлення та снігові умови створюють особливий настрій кожної місії.</li>
       </ul>
     </div>
     <div class="city reveal" aria-hidden="true">
@@ -897,9 +986,8 @@ body.winter-mode .wall b{
       <div class="bld" style="left:40%;height:32%"></div>
       <div class="bld" style="left:58%;height:52%"></div>
       <div class="bld" style="left:76%;height:42%"></div>
-      <div class="road"></div>
-      <div class="car"></div><div class="car"></div><div class="car" style="animation-delay:-4s"></div>
-      <div class="person"></div><div class="person" style="animation-delay:-5s;animation-duration:19s"></div>
+      <div class="air-drone"></div>
+      <div class="air-drone uav-2"></div>
     </div>
   </div>
 </section>
@@ -908,12 +996,12 @@ body.winter-mode .wall b{
   <div class="wrap split flip">
     <div class="text">
       <h2 class="reveal">Руйнування, яке видно й відчуто</h2>
-      <p class="sub reveal">Перевіряй зібрані апарати та важку техніку на міцності стін і конструкцій у реальному часі.</p>
+      <p class="sub reveal">Перевіряй зібрані літальні апарати на міцності стін і конструкцій у реальному часі.</p>
       <ul class="feat reveal">
         <li><strong>Реальна фізика.</strong> Стіни тріскаються, плити падають, а уламки відскакують і котяться.</li>
-        <li><strong>Залежить від апарата.</strong> Маса, швидкість і обраний модуль визначають силу удару.</li>
+        <li><strong>Залежить від апарата.</strong> Маса, швидкість польоту та обраний модуль визначають силу удару.</li>
         <li><strong>Каскадні обвали.</strong> Заберіть опору, і конструкція над нею впаде.</li>
-        <li><strong>Дим, пил та вогонь.</strong> Кожен вибух залишає слід у місті.</li>
+        <li><strong>Дим, пил та вогонь.</strong> Кожен удар залишає помітний слід у місті.</li>
       </ul>
     </div>
     <div class="reveal wall-wrap">
@@ -927,7 +1015,7 @@ body.winter-mode .wall b{
 
 <section>
   <div class="wrap stats">
-    <div class="reveal"><b data-n="8">0</b><span>видів техніки та збірок</span></div>
+    <div class="reveal"><b data-n="6">0</b><span>класів літальних апаратів і збірок</span></div>
     <div class="reveal"><b data-n="1000" data-s="+">0</b><span>об'єктів, що руйнуються</span></div>
     <div class="reveal"><b data-n="60" data-s=" FPS">0</b><span>плавна фізика в v1.3</span></div>
   </div>
@@ -936,12 +1024,18 @@ body.winter-mode .wall b{
 <section class="final">
   <div class="wrap">
     <h2 class="reveal">Оновлення 1.3 вже чекає</h2>
-    <p class="sub reveal" style="margin-inline:auto">Обери пристрій, завантажуй версію 1.3 для ПК або Android та тестуй Будинок новин і будівництво апаратів.</p>
-    <button class="btn reveal" data-dl type="button">Завантажити v1.3</button>
+    <p class="sub reveal" style="margin-inline:auto">Обери пристрій, завантажуй версію 1.3 для ПК або Android та приєднуйся до нашого Телеграму.</p>
+    <div class="final-actions reveal">
+      <button class="btn dl-pulse" data-dl type="button">Завантажити v1.3</button>
+      <a class="btn tg-btn" href="https://t.me/dron_simulator" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+        Наш Телеграм (t.me/dron_simulator)
+      </a>
+    </div>
   </div>
 </section>
 
-<footer>© 2026 Dron Simulator • Версія 1.3. Усі права захищені.</footer>
+<footer>© 2026 Dron Simulator • Версія 1.3 • <a href="https://t.me/dron_simulator" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc">t.me/dron_simulator</a>. Усі права захищені.</footer>
 
 <!-- МОДАЛКА АВТОРИЗАЦІЇ -->
 <div class="modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="at">
@@ -1011,11 +1105,11 @@ const DEFAULT_NEWS = [
     type: "hot",
     anim13: true,
     title: "Оновлення 1.3 — Будинок новин, будівництво апаратів і нові можливості!",
-    text: "Реліз 1.3 вже вийшов! Ми додали у місто Будинок новин зі свіжими зведеннями, відкрили будівництво апаратів під власний стиль гри та ще сильніше прокачали рух і фізику.",
+    text: "Реліз 1.3 вже вийшов! Ми додали у місто Будинок новин зі свіжими зведеннями, відкрили будівництво літальних апаратів під власний стиль гри та ще сильніше прокачали політ і фізику.",
     highlights: [
-      "Будинок новин: новий медіацентр у місті зі зведеннями подій та орієнтиром для гравців.",
-      "Будівництво апаратів: збирай власні конфігурації — поєднуй рами, приводи та модулі.",
-      "Місто та рух: жвавіші вулиці, зимові умови та зручніша навігація.",
+      "Будинок новин: новий медіацентр у місті зі зведеннями подій та орієнтиром для пілотів.",
+      "Будівництво літальних апаратів: збирай власні дрони, БПЛА та літаки — поєднуй рами, приводи та модулі.",
+      "Лише літальні апарати: повний фокус на авіації, маневрах і зимових вильотах.",
       "Оптимізація 1.3: плавніша робота на ПК та Android під час активних сцен."
     ]
   },
@@ -1109,6 +1203,29 @@ function todayStr(){
   return `${dd}.${mm}.${d.getFullYear()}`;
 }
 
+/* Виринаюча підказка для Нашого Телеграму при скролі */
+(function(){
+  const popup = document.getElementById("tg-popup");
+  const closeBtn = document.getElementById("tg-popup-close");
+  let dismissed = false;
+  let shownOnce = false;
+
+  closeBtn?.addEventListener("click", () => {
+    dismissed = true;
+    popup?.classList.remove("show");
+  });
+
+  function checkScroll(){
+    if(dismissed || shownOnce) return;
+    if(scrollY > 360){
+      shownOnce = true;
+      popup?.classList.add("show");
+    }
+  }
+
+  addEventListener("scroll", checkScroll, {passive: true});
+})();
+
 /* Динамічний ротатор оголошень 1.3 */
 (function(){
   const slides = Array.from(document.querySelectorAll("[data-slide]"));
@@ -1159,12 +1276,12 @@ function todayStr(){
   });
 })();
 
-/* Інтерактивний превью-конструктор апаратів 1.3 */
+/* Інтерактивний превью-конструктор літальних апаратів 1.3 */
 (function(){
   const frames = {
-    scout:   { name: "«Стріла-13»",  cls: "ШВИДКИЙ РОЗВІДНИК", speed: 92, power: 48, armor: 58, desc: "Легка рама для стрімких польотів, маневрів між будівлями та швидкої розвідки біля Будинку новин." },
-    cruiser: { name: "«Вектор-13»", cls: "УНІВЕРСАЛЬНИЙ АПАРАТ", speed: 76, power: 72, armor: 75, desc: "Збалансована збірка 1.3: добре тримає курс, не боїться зимового вітру та впевнено працює в місті." },
-    titan:   { name: "«Молот-13»",  cls: "УДАРНА ПЛАТФОРМА",   speed: 52, power: 96, armor: 92, desc: "Важка рама з посиленою тягою для жорстких ударів, руйнувань та вибухових сценаріїв." }
+    scout:   { name: "«Стріла-13»",  cls: "ШВИДКИЙ ДРОН",       speed: 92, power: 48, armor: 58, desc: "Легка рама для стрімких польотів, маневрів між будівлями та швидкої розвідки біля Будинку новин." },
+    cruiser: { name: "«Вектор-13»", cls: "КРИЛАТИЙ АПАРАТ",    speed: 82, power: 72, armor: 74, desc: "Збалансована повітряна збірка 1.3: добре тримає курс, не боїться зимового вітру та впевнено літає над містом." },
+    titan:   { name: "«Молот-13»",  cls: "УДАРНИЙ БПЛА",        speed: 56, power: 96, armor: 90, desc: "Посилений літальний апарат з високою тягою для жорстких ударів, руйнувань та вибухових сценаріїв." }
   };
   const drives = {
     turbo:  { s: 10, p: 0,  a: -6 },
@@ -1450,17 +1567,17 @@ function todayStr(){
   });
 })();
 
-/* Інтерактивний перемикач режиму гаража */
+/* Інтерактивний перемикач режиму ангара літальних апаратів */
 (function(){
   const banner = document.getElementById("garage-banner");
   const cards = document.querySelectorAll(".garage .veh");
   const btns = document.querySelectorAll("[data-garage-mode]");
 
   const info = {
-    all:    "<b>Режим: Увесь гараж.</b> Готова техніка та будівництво апаратів у версії 1.3 для ПК та Android.",
-    drones: "<b>Режим: Дрони та збірка (v1.3).</b> Кастомне будівництво апаратів, FPV-дрони, БПЛА та літаки у відкритому небі.",
-    winter: "<b>Режим: Зимова дорога.</b> Сніг і зчеплення коліс роблять дрифт та гальмування жвавішими.",
-    heavy:  "<b>Режим: Важкий знос.</b> Танки та вантажівки для максимальних ударів по стінах і опорах."
+    all:    "<b>Режим: Усі апарати.</b> Лише літальні апарати та їх будівництво у версії 1.3 для ПК та Android.",
+    drones: "<b>Режим: Дрони та збірка (v1.3).</b> Кастомне будівництво апаратів, FPV-дрони та квадрокоптери.",
+    wings:  "<b>Режим: Літаки та БПЛА.</b> Крилаті апарати для швидких маршрутів у зимовому небі.",
+    heavy:  "<b>Режим: Ударні апарати.</b> Посилені літальні платформи для максимальних руйнувань."
   };
 
   btns.forEach(btn => {
@@ -1752,4 +1869,3 @@ function todayStr(){
 </script>
 </body>
 </html>
-Аналіз

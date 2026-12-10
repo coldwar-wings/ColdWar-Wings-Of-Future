@@ -1,9 +1,14 @@
+
+
+
+Значок HTML
+index
 <!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ColdWar: Wing's of Future — симулятор дронів та літальних апаратів у льодах Холодної війни (v1.3)</title>
+<title>ColdWar: Wing's of Future — симулятор дронів та літальних апаратів у льодах Холодної війни (v1.4)</title>
 <meta name="description" content="ColdWar: Wing's of Future — симулятор дронів і реактивних літальних апаратів в арктичному світі Холодної війни. Збирай власні апарати, літай між засніженими горами та руйнуй цілі. Для ПК та Android.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E❄%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +41,7 @@ button,input,select,textarea{font-family:var(--body)}
   box-shadow:0 0 12px rgba(150,224,255,.65);pointer-events:none;
 }
 
-/* ДИНАМІЧНЕ ОГОЛОШЕННЯ ОНОВЛЕННЯ 1.3 */
+/* ДИНАМІЧНЕ ОГОЛОШЕННЯ ОНОВЛЕННЯ 1.4 */
 .update-ticker{
   position:relative;z-index:48;margin-top:64px;
   background:linear-gradient(90deg,rgba(47,150,255,.22),rgba(150,224,255,.18),rgba(104,200,248,.16),rgba(47,150,255,.22));
@@ -250,7 +255,7 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.75rem,4.8vw,3.1r
 .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
 .split.flip .text{order:2}
 
-/* ФОКУС ОНОВЛЕННЯ 1.3 — РОЗБИТИЙ РОЗДІЛ */
+/* ФОКУС ОНОВЛЕННЯ 1.4 — РОЗБИТИЙ РОЗДІЛ */
 .v13-showcase{
   background:linear-gradient(180deg,var(--bg),#0d1722 50%,var(--bg));
   border-bottom:1px solid rgba(255,255,255,.06);
@@ -292,7 +297,7 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.75rem,4.8vw,3.1r
 
 .f-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .f-icon{
-  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.35rem;
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.45rem;
   background:rgba(150,224,255,.12);border:1px solid rgba(150,224,255,.28);
   animation:floatSoft 4s ease-in-out infinite;
 }
@@ -304,13 +309,13 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.75rem,4.8vw,3.1r
 .f-pill.hot{
   background:rgba(47,150,255,.16);color:var(--amber);border-color:rgba(47,150,255,.38);
 }
-.feature-card h3{font-family:var(--display);font-size:1.06rem;line-height:1.3}
+.feature-card h3{font-family:var(--display);font-size:1.06rem;line-height:1.4}
 .feature-card p{color:var(--mute);font-size:.93rem}
 .f-list{list-style:none;display:grid;gap:8px;margin-top:auto;padding-top:6px;border-top:1px solid rgba(255,255,255,.06);font-size:.88rem;color:#d6e8f5}
 .f-list li{position:relative;padding-left:18px}
 .f-list li::before{content:"✦";position:absolute;left:0;color:var(--amber);font-size:.76rem;top:2px}
 
-/* КОНСТРУКТОР ЛІТАЛЬНИХ АПАРАТІВ В 1.3 (ІНТЕРАКТИВНИЙ МОДУЛЬ) */
+/* КОНСТРУКТОР ЛІТАЛЬНИХ АПАРАТІВ В 1.4 (ІНТЕРАКТИВНИЙ МОДУЛЬ) */
 .builder-box{
   margin-top:26px;background:var(--bg2);border:1px solid rgba(150,224,255,.24);
   border-radius:24px;padding:26px;display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;
@@ -389,7 +394,7 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.75rem,4.8vw,3.1r
   background:rgba(47,150,255,.16);color:var(--amber);border:1px solid rgba(47,150,255,.35)
 }
 .tag.info{background:rgba(111,168,199,.15);color:var(--steel);border-color:rgba(111,168,199,.35)}
-.news-card h3{font-family:var(--display);font-size:1.02rem;line-height:1.3}
+.news-card h3{font-family:var(--display);font-size:1.02rem;line-height:1.4}
 .news-card p{color:var(--mute);font-size:.92rem;flex:1}
 .patch-list{list-style:none;display:grid;gap:6px;margin-top:4px;font-size:.86rem;color:#d6e8f5}
 .patch-list li{position:relative;padding-left:16px}
@@ -402,7 +407,7 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.75rem,4.8vw,3.1r
 body.is-admin .del-btn{display:inline-flex}
 .empty-news{grid-column:1 / -1;text-align:center;padding:36px;color:var(--mute);background:var(--bg);border-radius:20px;border:1px dashed rgba(255,255,255,.12)}
 
-/* ДИНАМІЧНА АНІМАЦІЙНА КАРТКА ОНОВЛЕННЯ 1.3 */
+/* ДИНАМІЧНА АНІМАЦІЙНА КАРТКА ОНОВЛЕННЯ 1.4 */
 @keyframes pulseGlowCard13{
   0%,100%{box-shadow:0 0 0 1px rgba(150,224,255,.35),0 12px 30px rgba(47,150,255,.22);border-color:rgba(150,224,255,.65)}
   50%{box-shadow:0 0 36px 4px rgba(47,150,255,.42),0 18px 44px rgba(104,200,248,.22);border-color:var(--fire)}
@@ -419,18 +424,18 @@ body.is-admin .del-btn{display:inline-flex}
   0%,100%{background-position:0% 50%}
   50%{background-position:100% 50%}
 }
-.news-card.live-13{
+.news-card.live-14{
   position:relative;overflow:hidden;
   background:linear-gradient(145deg,rgba(150,224,255,.16),rgba(47,150,255,.13) 45%,rgba(104,200,248,.09) 82%,var(--bg) 100%);
   background-size:180% 180%;
   animation:pulseGlowCard13 3s ease-in-out infinite, shimmerBg 6s ease infinite;
 }
-.news-card.live-13::after{
+.news-card.live-14::after{
   content:"";position:absolute;top:0;left:0;width:48%;height:3px;
   background:linear-gradient(90deg,transparent,var(--amber),var(--fire),#b8ecff,transparent);
   animation:scanBar 2.4s linear infinite;
 }
-.news-card.live-13 .tag{animation:badgeBounce 1.7s ease-in-out infinite}
+.news-card.live-14 .tag{animation:badgeBounce 1.7s ease-in-out infinite}
 .live-pill{
   display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;
   color:var(--amber);letter-spacing:.04em;text-transform:uppercase;
@@ -555,7 +560,7 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
   transition:transform .45s cubic-bezier(.2,1.2,.3,1)
 }
 .modal.open .box{transform:none}
-.box h3{font-family:var(--display);font-size:1.35rem;margin-bottom:6px}
+.box h3{font-family:var(--display);font-size:1.45rem;margin-bottom:6px}
 .box p{color:var(--mute);margin-bottom:20px;font-size:.94rem}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .opt{
@@ -727,7 +732,7 @@ nav .links{white-space:nowrap;gap:16px;font-size:.84rem}
 @keyframes icGrow{to{transform:scaleY(1)}}
 .drip{position:absolute;z-index:1;left:var(--x);top:112%;width:.07em;height:.1em;border-radius:50%;background:#d8f5ff;opacity:0;
   animation:drip 4s var(--dd) ease-in infinite}
-@keyframes drip{0%{opacity:0;transform:translateY(0) scale(.4)}12%{opacity:1;transform:translateY(0) scale(1)}70%{opacity:.9;transform:translateY(.9em)}100%{opacity:0;transform:translateY(1.3em)}}
+@keyframes drip{0%{opacity:0;transform:translateY(0) scale(.4)}12%{opacity:1;transform:translateY(0) scale(1)}70%{opacity:.9;transform:translateY(.9em)}100%{opacity:0;transform:translateY(1.4em)}}
 
 .lead{text-shadow:0 2px 14px rgba(0,8,20,.9);color:#cfe3f1;max-width:700px;margin-top:6px}
 .chips span{background:rgba(10,24,38,.45)}
@@ -764,7 +769,7 @@ nav,nav.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:rg
 .update-ticker{animation:none}
 body.winter-mode::before{display:none}
 h2,.logo{filter:none}
-.news-card.live-13{animation:none;border-color:rgba(150,224,255,.5)}
+.news-card.live-14{animation:none;border-color:rgba(150,224,255,.5)}
 .f-icon{animation:none}
 .hero-badge{animation:fade .8s .2s forwards}
 .streak{left:0;animation-name:streakGo2}
@@ -786,7 +791,7 @@ h2,.logo{filter:none}
 .air-drone{left:0;animation-name:flyAcross2}
 @keyframes flyAcross2{0%{transform:translate3d(-60px,0,0)}50%{transform:translate3d(240px,-10px,0)}100%{transform:translate3d(520px,4px,0)}}
 .bld:before{animation:none}
-.news-card.live-13::after{animation:none;display:none}
+.news-card.live-14::after{animation:none;display:none}
 
 /* ===== SMOOTH SCROLL PASS ===== */
 section:not(.hero){content-visibility:auto;contain-intrinsic-size:1px 900px}
@@ -804,34 +809,33 @@ footer{content-visibility:auto;contain-intrinsic-size:1px 120px}
 <nav id="main-nav">
   <a href="#top" class="logo"><span class="lg-full">COLDWAR: <b>WING'S OF FUTURE</b></span><span class="lg-short">COLD<b>WAR</b></span></a>
   <div class="links">
-    <a href="#v13-update">Нове в 1.3</a>
-    <a href="#news">Новини v1.3</a>
+    <a href="#v13-update">Нове в 1.4</a>
+    <a href="#news">Новини v1.4</a>
     <a href="#tech">Апарати</a>
     <a href="#city">Повітряний простір</a>
     <a href="#physics">Руйнування</a>
   </div>
   <div class="nav-actions">
-    <span class="winter-badge">⚡ ПАТЧ 1.3</span>
+    <span class="winter-badge">⚡ ПАТЧ 1.4</span>
     <span class="auth-pill" id="admin-badge" style="display:none">ADMIN</span>
     <a class="btn sm tg-btn" href="https://t.me/dron_simulator" target="_blank" rel="noopener noreferrer" aria-label="Наш Телеграм">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.48-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.46 3.73-1.46.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
       Наш Телеграм
     </a>
     <button class="btn sm winter-toggle" id="winter-toggle" type="button">❄ Зима: УВІМК</button>
     <button class="btn sm ghost" id="auth-btn" type="button">Авторизація</button>
-    <button class="btn sm" data-dl type="button">Завантажити v1.3</button>
+    <button class="btn sm" data-dl type="button">Завантажити v1.4</button>
   </div>
 </nav>
 
-<!-- ДИНАМІЧНЕ ОГОЛОШЕННЯ ПРО ОНОВЛЕННЯ 1.3 -->
-<div class="update-ticker" role="region" aria-label="Динамічне оголошення про оновлення 1.3">
+<!-- ДИНАМІЧНЕ ОГОЛОШЕННЯ ПРО ОНОВЛЕННЯ 1.4 -->
+<div class="update-ticker" role="region" aria-label="Динамічне оголошення про оновлення 1.4">
   <div class="ticker-inner">
-    <span class="ticker-badge"><i></i>ОНОВЛЕННЯ 1.3</span>
+    <span class="ticker-badge"><i></i>ОНОВЛЕННЯ 1.4</span>
     <div class="ticker-viewport">
-      <div class="ticker-slide active" data-slide><b>БУДИНОК НОВИН У МІСТІ:</b> у відкритому небі та місті з'явився власний медіацентр зі свіжими зведеннями та подіями!</div>
-      <div class="ticker-slide" data-slide><b>БУДІВНИЦТВО ЛІТАЛЬНИХ АПАРАТІВ:</b> збирай власні дрони, БПЛА та літаки — комбінуй рами, гвинти й модулі під свій стиль польоту!</div>
-      <div class="ticker-slide" data-slide><b>СИМУЛЯТОР ДРОНІВ У КРИЖАНОМУ СВІТІ:</b> літай між засніженими вершинами, маневруй у заметілі та руйнуй цілі у суворій Холодній війні!</div>
-      <div class="ticker-slide" data-slide><b>РЕЛІЗ 1.3 ВЖЕ ДОСТУПНИЙ:</b> тисни «Завантажити v1.3» або залітай у <b>Наш Телеграм</b> (t.me/dron_simulator)!</div>
+      <div class="ticker-slide active"><b>ВИЙШЛО 1.4:</b> Новий арктичний реліз <b>ColdWar: Wing's of Future v1.4</b> вже доступний для завантаження!</div>
+      <div class="ticker-slide"><b>УВАГА ДЛЯ ANDROID:</b> Перед встановленням обов'язково видаліть стару версію <b>Drone Simulator</b>!</div>
+      <div class="ticker-slide"><b>АНГАР І ФІЗИКА 1.4:</b> Покращена стабільність, оптимізація без лагів та нові повітряні місії.</div>
     </div>
     <div class="ticker-controls">
       <button class="ticker-nav" id="ticker-prev" type="button" aria-label="Попереднє оголошення">‹</button>
@@ -844,13 +848,13 @@ footer{content-visibility:auto;contain-intrinsic-size:1px 120px}
 <div class="tg-float-wrap" id="tg-float-wrap">
   <div class="tg-popup" id="tg-popup" role="dialog" aria-label="Наш Телеграм">
     <div class="tg-popup-top">
-      <span class="tg-popup-tag">✈ Спільнота v1.3</span>
+      <span class="tg-popup-tag">✈ Спільнота v1.4</span>
       <button class="tg-popup-x" id="tg-popup-close" type="button" aria-label="Сховати підказку">&times;</button>
     </div>
     <p>Свіжі патчі, тести нових дронів і літаків та анонси в <b>Наш Телеграм</b> — <code>t.me/dron_simulator</code>.</p>
   </div>
   <a class="tg-float-btn" href="https://t.me/dron_simulator" target="_blank" rel="noopener noreferrer">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.48-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.46 3.73-1.46.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
     <span>Наш Телеграм</span>
   </a>
 </div>
@@ -867,9 +871,9 @@ footer{content-visibility:auto;contain-intrinsic-size:1px 120px}
   <canvas id="winter-snow-canvas" aria-hidden="true"></canvas>
   <canvas id="sparks" aria-hidden="true"></canvas>
   <div class="skyline" id="skyline" aria-hidden="true"></div>
-  <div class="frost-fringe" aria-hidden="true" style="clip-path:polygon(0 0,100% 0,98.4% 26px,97.4% 4px,96.3% 12px,95.3% 4px,93.8% 22px,92.8% 4px,91.3% 36px,90.5% 4px,88.7% 18px,87.9% 4px,86.1% 18px,84.7% 4px,83.3% 22px,82.4% 4px,80.7% 12px,79.8% 4px,78.8% 40px,77.9% 4px,76.6% 48px,75.5% 4px,74.6% 18px,73.6% 4px,72.7% 22px,71.5% 4px,69.7% 40px,68.9% 4px,67.4% 40px,66.1% 4px,64.7% 18px,63.5% 4px,62.1% 48px,60.8% 4px,59.4% 26px,58.3% 4px,56.6% 48px,55.6% 4px,54.4% 36px,53.4% 4px,52.4% 48px,51.3% 4px,50.2% 18px,49.2% 4px,47.6% 12px,46.6% 4px,45.6% 14px,44.5% 4px,42.7% 18px,41.6% 4px,40.0% 18px,38.7% 4px,37.3% 14px,36.4% 4px,35.1% 26px,34.1% 4px,32.3% 40px,31.2% 4px,30.2% 14px,29.1% 4px,27.3% 26px,26.1% 4px,24.2% 12px,23.4% 4px,22.2% 48px,21.3% 4px,20.1% 40px,19.3% 4px,17.7% 18px,16.4% 4px,14.8% 36px,13.7% 4px,11.9% 12px,10.9% 4px,9.6% 26px,8.5% 4px,6.8% 36px,5.7% 4px,3.9% 26px,3.1% 4px,1.4% 22px,0.1% 4px,0.0% 22px,0.0% 4px);-webkit-clip-path:polygon(0 0,100% 0,98.4% 26px,97.4% 4px,96.3% 12px,95.3% 4px,93.8% 22px,92.8% 4px,91.3% 36px,90.5% 4px,88.7% 18px,87.9% 4px,86.1% 18px,84.7% 4px,83.3% 22px,82.4% 4px,80.7% 12px,79.8% 4px,78.8% 40px,77.9% 4px,76.6% 48px,75.5% 4px,74.6% 18px,73.6% 4px,72.7% 22px,71.5% 4px,69.7% 40px,68.9% 4px,67.4% 40px,66.1% 4px,64.7% 18px,63.5% 4px,62.1% 48px,60.8% 4px,59.4% 26px,58.3% 4px,56.6% 48px,55.6% 4px,54.4% 36px,53.4% 4px,52.4% 48px,51.3% 4px,50.2% 18px,49.2% 4px,47.6% 12px,46.6% 4px,45.6% 14px,44.5% 4px,42.7% 18px,41.6% 4px,40.0% 18px,38.7% 4px,37.3% 14px,36.4% 4px,35.1% 26px,34.1% 4px,32.3% 40px,31.2% 4px,30.2% 14px,29.1% 4px,27.3% 26px,26.1% 4px,24.2% 12px,23.4% 4px,22.2% 48px,21.3% 4px,20.1% 40px,19.3% 4px,17.7% 18px,16.4% 4px,14.8% 36px,13.7% 4px,11.9% 12px,10.9% 4px,9.6% 26px,8.5% 4px,6.8% 36px,5.7% 4px,3.9% 26px,3.1% 4px,1.4% 22px,0.1% 4px,0.0% 22px,0.0% 4px)"></div>
+  <div class="frost-fringe" aria-hidden="true" style="clip-path:polygon(0 0,100% 0,98.4% 26px,97.4% 4px,96.3% 12px,95.3% 4px,93.8% 22px,92.8% 4px,91.4% 36px,90.5% 4px,88.7% 18px,87.9% 4px,86.1% 18px,84.7% 4px,83.3% 22px,82.4% 4px,80.7% 12px,79.8% 4px,78.8% 40px,77.9% 4px,76.6% 48px,75.5% 4px,74.6% 18px,73.6% 4px,72.7% 22px,71.5% 4px,69.7% 40px,68.9% 4px,67.4% 40px,66.1% 4px,64.7% 18px,63.5% 4px,62.1% 48px,60.8% 4px,59.4% 26px,58.3% 4px,56.6% 48px,55.6% 4px,54.4% 36px,53.4% 4px,52.4% 48px,51.4% 4px,50.2% 18px,49.2% 4px,47.6% 12px,46.6% 4px,45.6% 14px,44.5% 4px,42.7% 18px,41.6% 4px,40.0% 18px,38.7% 4px,37.3% 14px,36.4% 4px,35.1% 26px,34.1% 4px,32.3% 40px,31.2% 4px,30.2% 14px,29.1% 4px,27.3% 26px,26.1% 4px,24.2% 12px,23.4% 4px,22.2% 48px,21.4% 4px,20.1% 40px,19.3% 4px,17.7% 18px,16.4% 4px,14.8% 36px,13.7% 4px,11.9% 12px,10.9% 4px,9.6% 26px,8.5% 4px,6.8% 36px,5.7% 4px,3.9% 26px,3.1% 4px,1.4% 22px,0.1% 4px,0.0% 22px,0.0% 4px);-webkit-clip-path:polygon(0 0,100% 0,98.4% 26px,97.4% 4px,96.3% 12px,95.3% 4px,93.8% 22px,92.8% 4px,91.4% 36px,90.5% 4px,88.7% 18px,87.9% 4px,86.1% 18px,84.7% 4px,83.3% 22px,82.4% 4px,80.7% 12px,79.8% 4px,78.8% 40px,77.9% 4px,76.6% 48px,75.5% 4px,74.6% 18px,73.6% 4px,72.7% 22px,71.5% 4px,69.7% 40px,68.9% 4px,67.4% 40px,66.1% 4px,64.7% 18px,63.5% 4px,62.1% 48px,60.8% 4px,59.4% 26px,58.3% 4px,56.6% 48px,55.6% 4px,54.4% 36px,53.4% 4px,52.4% 48px,51.4% 4px,50.2% 18px,49.2% 4px,47.6% 12px,46.6% 4px,45.6% 14px,44.5% 4px,42.7% 18px,41.6% 4px,40.0% 18px,38.7% 4px,37.3% 14px,36.4% 4px,35.1% 26px,34.1% 4px,32.3% 40px,31.2% 4px,30.2% 14px,29.1% 4px,27.3% 26px,26.1% 4px,24.2% 12px,23.4% 4px,22.2% 48px,21.4% 4px,20.1% 40px,19.3% 4px,17.7% 18px,16.4% 4px,14.8% 36px,13.7% 4px,11.9% 12px,10.9% 4px,9.6% 26px,8.5% 4px,6.8% 36px,5.7% 4px,3.9% 26px,3.1% 4px,1.4% 22px,0.1% 4px,0.0% 22px,0.0% 4px)"></div>
   <div class="wrap" id="hero-parallax">
-    <div class="hero-badge">❄ СИМУЛЯТОР ДРОНІВ • ОНОВЛЕННЯ 1.3</div>
+    <div class="hero-badge">❄ СИМУЛЯТОР ДРОНІВ • ОНОВЛЕННЯ 1.4</div>
     <h1 class="ice-title" aria-label="ColdWar: Wing's of Future">
       <span class="row r1" aria-hidden="true"><span class="L" data-c="C" style="--i:0;--a1:134deg;--a2:61deg;--gd:0.00s"><b>C</b><i class="ic" style="--x:61%;--h:0.44em;--w:0.15em;--dl:1.96s"></i><i class="ic" style="--x:38%;--h:0.56em;--w:0.10em;--dl:2.36s"></i></span><span class="L" data-c="O" style="--i:1;--a1:97deg;--a2:75deg;--gd:0.16s"><b>O</b><i class="ic" style="--x:34%;--h:0.34em;--w:0.10em;--dl:2.37s"></i></span><span class="L" data-c="L" style="--i:2;--a1:115deg;--a2:78deg;--gd:0.32s"><b>L</b><i class="ic" style="--x:47%;--h:0.52em;--w:0.14em;--dl:2.15s"></i><i class="ic" style="--x:59%;--h:0.43em;--w:0.09em;--dl:1.63s"></i><i class="drip" style="--x:19%;--dd:3.1s"></i></span><span class="L" data-c="D" style="--i:3;--a1:96deg;--a2:54deg;--gd:0.48s"><b>D</b><i class="ic" style="--x:59%;--h:0.30em;--w:0.11em;--dl:1.75s"></i><i class="ic" style="--x:6%;--h:0.48em;--w:0.12em;--dl:1.73s"></i><i class="ic" style="--x:41%;--h:0.62em;--w:0.15em;--dl:2.25s"></i><i class="drip" style="--x:32%;--dd:2.1s"></i></span><span class="L" data-c="W" style="--i:4;--a1:121deg;--a2:54deg;--gd:0.64s"><b>W</b><i class="ic" style="--x:55%;--h:0.26em;--w:0.10em;--dl:1.75s"></i><i class="ic" style="--x:10%;--h:0.60em;--w:0.15em;--dl:1.40s"></i><i class="ic" style="--x:19%;--h:0.59em;--w:0.09em;--dl:1.85s"></i></span><span class="L" data-c="A" style="--i:5;--a1:126deg;--a2:61deg;--gd:0.80s"><b>A</b><i class="ic" style="--x:46%;--h:0.30em;--w:0.14em;--dl:1.80s"></i><i class="ic" style="--x:25%;--h:0.35em;--w:0.16em;--dl:2.31s"></i><i class="ic" style="--x:13%;--h:0.27em;--w:0.14em;--dl:1.41s"></i></span><span class="L" data-c="R" style="--i:6;--a1:96deg;--a2:63deg;--gd:0.96s"><b>R</b><i class="ic" style="--x:18%;--h:0.40em;--w:0.10em;--dl:2.28s"></i><i class="ic" style="--x:14%;--h:0.39em;--w:0.12em;--dl:1.87s"></i><i class="ic" style="--x:19%;--h:0.22em;--w:0.15em;--dl:2.57s"></i></span><span class="L" data-c=":" style="--i:7;--a1:106deg;--a2:75deg;--gd:1.12s"><b>:</b></span></span>
       <span class="row r2" aria-hidden="true"><span class="L" data-c="W" style="--i:9;--a1:95deg;--a2:73deg;--gd:1.44s"><b>W</b><i class="ic" style="--x:47%;--h:0.45em;--w:0.09em;--dl:1.58s"></i><i class="ic" style="--x:34%;--h:0.32em;--w:0.14em;--dl:1.79s"></i><i class="ic" style="--x:24%;--h:0.37em;--w:0.10em;--dl:1.65s"></i></span><span class="L" data-c="I" style="--i:10;--a1:110deg;--a2:62deg;--gd:1.60s"><b>I</b><i class="ic" style="--x:45%;--h:0.40em;--w:0.16em;--dl:1.98s"></i><i class="ic" style="--x:42%;--h:0.27em;--w:0.12em;--dl:2.15s"></i><i class="drip" style="--x:32%;--dd:3.3s"></i></span><span class="L" data-c="N" style="--i:11;--a1:125deg;--a2:55deg;--gd:1.76s"><b>N</b><i class="ic" style="--x:53%;--h:0.47em;--w:0.13em;--dl:2.22s"></i></span><span class="L" data-c="G" style="--i:12;--a1:126deg;--a2:68deg;--gd:1.92s"><b>G</b><i class="ic" style="--x:9%;--h:0.26em;--w:0.09em;--dl:2.56s"></i><i class="ic" style="--x:21%;--h:0.52em;--w:0.12em;--dl:1.90s"></i></span><span class="L" data-c="&#39;" style="--i:13;--a1:128deg;--a2:61deg;--gd:2.08s"><b>&#39;</b></span><span class="L" data-c="S" style="--i:14;--a1:112deg;--a2:63deg;--gd:2.24s"><b>S</b><i class="ic" style="--x:14%;--h:0.31em;--w:0.13em;--dl:2.42s"></i></span><span class="sp" aria-hidden="true"></span><span class="L" data-c="O" style="--i:16;--a1:128deg;--a2:58deg;--gd:2.56s"><b>O</b><i class="ic" style="--x:53%;--h:0.23em;--w:0.11em;--dl:1.93s"></i><i class="drip" style="--x:29%;--dd:1.1s"></i></span><span class="L" data-c="F" style="--i:17;--a1:128deg;--a2:58deg;--gd:2.72s"><b>F</b><i class="ic" style="--x:29%;--h:0.28em;--w:0.12em;--dl:1.80s"></i></span><span class="sp" aria-hidden="true"></span><span class="L" data-c="F" style="--i:19;--a1:97deg;--a2:58deg;--gd:3.04s"><b>F</b><i class="ic" style="--x:8%;--h:0.59em;--w:0.12em;--dl:1.83s"></i><i class="ic" style="--x:25%;--h:0.61em;--w:0.09em;--dl:2.16s"></i><i class="ic" style="--x:36%;--h:0.25em;--w:0.11em;--dl:1.56s"></i><i class="drip" style="--x:46%;--dd:2.2s"></i></span><span class="L" data-c="U" style="--i:20;--a1:134deg;--a2:74deg;--gd:3.20s"><b>U</b><i class="ic" style="--x:28%;--h:0.25em;--w:0.12em;--dl:1.49s"></i><i class="ic" style="--x:60%;--h:0.39em;--w:0.15em;--dl:2.44s"></i></span><span class="L" data-c="T" style="--i:21;--a1:132deg;--a2:79deg;--gd:3.36s"><b>T</b><i class="ic" style="--x:43%;--h:0.22em;--w:0.10em;--dl:1.51s"></i><i class="ic" style="--x:13%;--h:0.62em;--w:0.15em;--dl:2.27s"></i></span><span class="L" data-c="U" style="--i:22;--a1:102deg;--a2:81deg;--gd:3.52s"><b>U</b><i class="ic" style="--x:35%;--h:0.56em;--w:0.10em;--dl:2.30s"></i><i class="ic" style="--x:7%;--h:0.34em;--w:0.10em;--dl:1.43s"></i></span><span class="L" data-c="R" style="--i:23;--a1:115deg;--a2:75deg;--gd:3.68s"><b>R</b><i class="ic" style="--x:48%;--h:0.59em;--w:0.11em;--dl:1.41s"></i><i class="ic" style="--x:25%;--h:0.28em;--w:0.13em;--dl:2.02s"></i><i class="ic" style="--x:54%;--h:0.58em;--w:0.14em;--dl:1.93s"></i></span><span class="L" data-c="E" style="--i:24;--a1:117deg;--a2:52deg;--gd:3.84s"><b>E</b><i class="ic" style="--x:18%;--h:0.47em;--w:0.15em;--dl:2.31s"></i><i class="ic" style="--x:18%;--h:0.57em;--w:0.12em;--dl:2.10s"></i><i class="drip" style="--x:26%;--dd:0.5s"></i></span></span>
@@ -878,16 +882,16 @@ footer{content-visibility:auto;contain-intrinsic-size:1px 120px}
     <div class="cta">
       <button class="btn" data-dl type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
-        Завантажити v1.3
+        Завантажити v1.4
       </button>
       <a class="btn tg-btn" href="https://t.me/dron_simulator" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.48-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.46 3.73-1.46.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
         Наш Телеграм
       </a>
-      <a class="btn ghost" href="#v13-update">Розбір оновлення 1.3</a>
+      <a class="btn ghost" href="#v13-update">Розбір оновлення 1.4</a>
     </div>
     <div class="chips">
-      <span class="v13-chip">⚡ Патч 1.3 • Нові механіки</span>
+      <span class="v13-chip">⚡ Патч 1.4 • Нові механіки</span>
       <span>🛩 Дрони та літаки</span>
       <span>🏔 Арктичні гори</span>
       <span>ПК • Android</span>
@@ -897,16 +901,16 @@ footer{content-visibility:auto;contain-intrinsic-size:1px 120px}
 </header>
 
 
-<!-- РОЗБИТИЙ РОЗДІЛ ОНОВЛЕННЯ 1.3 -->
+<!-- РОЗБИТИЙ РОЗДІЛ ОНОВЛЕННЯ 1.4 -->
 <section id="v13-update" class="v13-showcase">
   <div class="wrap">
     <div class="v13-header-bar reveal">
       <div>
-        <h2>Що нового в оновленні 1.3</h2>
-        <p class="sub">Ми розбили великий апдейт 1.3 на ключові напрямки, щоб ти одразу бачив, як змінився світ гри, збірка літальних апаратів та повітряний екшн.</p>
+        <h2>Що нового в оновленні 1.4</h2>
+        <p class="sub">Ми розбили великий апдейт 1.4 на ключові напрямки, щоб ти одразу бачив, як змінився світ гри, збірка літальних апаратів та повітряний екшн.</p>
       </div>
-      <div class="v13-tabs" role="group" aria-label="Фільтр напрямків оновлення 1.3">
-        <button class="v13-tab active" data-v13-filter="all" type="button">Усе в 1.3</button>
+      <div class="v13-tabs" role="group" aria-label="Фільтр напрямків оновлення 1.4">
+        <button class="v13-tab active" data-v13-filter="all" type="button">Усе в 1.4</button>
         <button class="v13-tab" data-v13-filter="news-house" type="button">Будинок новин</button>
         <button class="v13-tab" data-v13-filter="builder" type="button">Будівництво апаратів</button>
         <button class="v13-tab" data-v13-filter="world" type="button">Небо та фізика</button>
@@ -918,7 +922,7 @@ footer{content-visibility:auto;contain-intrinsic-size:1px 120px}
       <article class="feature-card reveal" data-v13-cat="news-house">
         <div class="f-top">
           <div class="f-icon" aria-hidden="true">🏢</div>
-          <span class="f-pill hot">Нова локація 1.3</span>
+          <span class="f-pill hot">Нова локація 1.4</span>
         </div>
         <h3>Будинок новин у серці міста</h3>
         <p>Повноцінний медіацентр і точка активності, де місто ділиться подіями, терміновими зведеннями та цілями прямо під час польотів.</p>
@@ -933,7 +937,7 @@ footer{content-visibility:auto;contain-intrinsic-size:1px 120px}
       <article class="feature-card reveal" data-v13-cat="builder">
         <div class="f-top">
           <div class="f-icon" aria-hidden="true">🛠</div>
-          <span class="f-pill hot">Конструктор 1.3</span>
+          <span class="f-pill hot">Конструктор 1.4</span>
         </div>
         <h3>Будівництво літальних апаратів</h3>
         <p>Збирай власні дрони, БПЛА та літаки під свій стиль: комбінуй рами, силові установки та модулі корисного навантаження.</p>
@@ -950,7 +954,7 @@ footer{content-visibility:auto;contain-intrinsic-size:1px 120px}
           <div class="f-icon" aria-hidden="true">❄</div>
           <span class="f-pill">Політ і FPS</span>
         </div>
-        <h3>Зимове небо та фізика 1.3</h3>
+        <h3>Зимове небо та фізика 1.4</h3>
         <p>Продовження розвитку гри з акцентом на плавність кадрів, читабельність руйнувань та комфортне керування літальними апаратами.</p>
         <ul class="f-list">
           <li><strong>Плавніший геймплей:</strong> оптимізація для стабільнішого FPS на ПК та смартфонах Android.</li>
@@ -963,8 +967,8 @@ footer{content-visibility:auto;contain-intrinsic-size:1px 120px}
     <!-- ІНТЕРАКТИВНИЙ ПРОТОТИП ПІДБОРУ КОНФІГУРАЦІЇ ЛІТАЛЬНОГО АПАРАТА -->
     <div class="builder-box reveal" id="apparatus-builder">
       <div class="builder-controls">
-        <h3>Симулятор збірки літального апарата (v1.3 Preview)</h3>
-        <p>Поклікай по вузлах конструктора, щоб прикинути баланс свого літального апарата перед завантаженням оновлення 1.3.</p>
+        <h3>Симулятор збірки літального апарата (v1.4 Preview)</h3>
+        <p>Поклікай по вузлах конструктора, щоб прикинути баланс свого літального апарата перед завантаженням оновлення 1.4.</p>
 
         <div class="part-group">
           <span class="part-label">1. Фюзеляж / Рама</span>
@@ -1013,7 +1017,7 @@ footer{content-visibility:auto;contain-intrinsic-size:1px 120px}
 <section id="news" class="news-first">
   <div class="wrap">
     <h2 class="reveal">Новини та оновлення</h2>
-    <p class="sub reveal">Оновлення 1.3 у центрі уваги! Нижче — детальний опис змін v1.3, Будинку новин, будівництва літальних апаратів і хроніка патчів.</p>
+    <p class="sub reveal">Оновлення 1.4 у центрі уваги! Нижче — детальний опис змін v1.4, Будинку новин, будівництва літальних апаратів і хроніка патчів.</p>
 
     <div class="news-top reveal">
       <div class="filters" role="group" aria-label="Фільтр новин">
@@ -1027,7 +1031,7 @@ footer{content-visibility:auto;contain-intrinsic-size:1px 120px}
     <!-- АДМІН-ПАНЕЛЬ ПУБЛІКАЦІЇ НОВИН -->
     <div class="admin-panel" id="admin-panel">
       <div class="admin-head">
-        <h3>Адмін-панель новин • ColdWar: Wing's of Future v1.3</h3>
+        <h3>Адмін-панель новин • ColdWar: Wing's of Future v1.4</h3>
         <div class="admin-actions">
           <button class="btn sm ghost" id="export-json-btn" type="button">Експорт news.json</button>
           <button class="btn sm ghost" id="reset-news-btn" type="button">Скинути до базових</button>
@@ -1037,11 +1041,11 @@ footer{content-visibility:auto;contain-intrinsic-size:1px 120px}
       <form class="admin-form" id="news-form">
         <div class="field">
           <label for="n-title">Заголовок новини</label>
-          <input id="n-title" type="text" required placeholder="Наприклад: Хотфікс 1.3.1 — ще більше FPS">
+          <input id="n-title" type="text" required placeholder="Наприклад: Хотфікс 1.4.1 — ще більше FPS">
         </div>
         <div class="field">
           <label for="n-tag">Тег / версія</label>
-          <input id="n-tag" type="text" required placeholder="Наприклад: Версія 1.3.1">
+          <input id="n-tag" type="text" required placeholder="Наприклад: Версія 1.4.1">
         </div>
         <div class="field">
           <label for="n-type">Категорія</label>
@@ -1075,16 +1079,16 @@ footer{content-visibility:auto;contain-intrinsic-size:1px 120px}
 <section id="tech">
   <div class="wrap">
     <h2 class="reveal">Ангар літальних апаратів</h2>
-    <p class="sub reveal">У грі представлені лише літальні апарати та їх збірка у v1.3. Перемкни режим огляду, щоб підсвітити потрібний клас апаратів.</p>
+    <p class="sub reveal">У грі представлені лише літальні апарати та їх збірка у v1.4. Перемкни режим огляду, щоб підсвітити потрібний клас апаратів.</p>
 
     <div class="garage-modes reveal" role="group" aria-label="Режим огляду літальних апаратів">
       <button class="mode-btn active" data-garage-mode="all" type="button">Усі апарати</button>
-      <button class="mode-btn" data-garage-mode="drones" type="button">Дрони та збірка (v1.3)</button>
+      <button class="mode-btn" data-garage-mode="drones" type="button">Дрони та збірка (v1.4)</button>
       <button class="mode-btn" data-garage-mode="wings" type="button">Літаки та БПЛА</button>
       <button class="mode-btn" data-garage-mode="heavy" type="button">Ударні апарати</button>
     </div>
     <div class="garage-banner reveal" id="garage-banner">
-      <span><b>Режим: Усі апарати.</b> Лише літальні апарати та їх будівництво у версії 1.3 для ПК та Android.</span>
+      <span><b>Режим: Усі апарати.</b> Лише літальні апарати та їх будівництво у версії 1.4 для ПК та Android.</span>
       <span>Підказка: наведи на картку, щоб запустити гвинти та ротори</span>
     </div>
 
@@ -1112,7 +1116,7 @@ footer{content-visibility:auto;contain-intrinsic-size:1px 120px}
           <circle class="wh" cx="26" cy="14" r="6"/>
           <circle class="wh" cx="94" cy="14" r="6"/>
         </svg>
-        <h3>Кастомні апарати v1.3</h3>
+        <h3>Кастомні апарати v1.4</h3>
         <p>Гнучке будівництво літальних апаратів із комбінуванням рам, тяги та модулів</p>
       </div>
     </div>
@@ -1123,7 +1127,7 @@ footer{content-visibility:auto;contain-intrinsic-size:1px 120px}
   <div class="wrap split">
     <div class="text">
       <h2 class="reveal">Місто під твоїм небом</h2>
-      <p class="sub reveal">У версії 1.3 над містом з'явився новий орієнтир — Будинок новин, а польоти та руйнування відбуваються у живому зимовому оточенні.</p>
+      <p class="sub reveal">У версії 1.4 над містом з'явився новий орієнтир — Будинок новин, а польоти та руйнування відбуваються у живому зимовому оточенні.</p>
       <ul class="feat reveal">
         <li><strong>Будинок новин і зведення.</strong> Нова міська точка з актуальними подіями та зведеннями прямо під час вильотів.</li>
         <li><strong>Вільне небо над кварталами.</strong> Прокладай маршрути між будівлями, перевіряй маневреність і тримай курс у снігопад.</li>
@@ -1158,7 +1162,7 @@ footer{content-visibility:auto;contain-intrinsic-size:1px 120px}
       <div class="impact-badge" id="impact-badge">COMBO x1 • 1200 N</div>
       <div class="wall" id="wall" role="button" tabindex="0" aria-label="Натисни, щоб зруйнувати стіну"></div>
       <p class="hint">Натисни на стіну, щоб зруйнувати її • Зруйновано разів: <b id="boom-count">0</b> • Комбо: <b id="combo-count">x0</b></p>
-      <div class="fx-bar" aria-hidden="true"><span class="fx-chip">❄ Зимовий патч 1.3</span><span class="fx-chip">🛠 Будівництво апаратів</span><span class="fx-chip">🏢 Будинок новин</span></div>
+      <div class="fx-bar" aria-hidden="true"><span class="fx-chip">❄ Зимовий патч 1.4</span><span class="fx-chip">🛠 Будівництво апаратів</span><span class="fx-chip">🏢 Будинок новин</span></div>
     </div>
   </div>
 </section>
@@ -1167,25 +1171,25 @@ footer{content-visibility:auto;contain-intrinsic-size:1px 120px}
   <div class="wrap stats">
     <div class="reveal"><b data-n="6">0</b><span>класів літальних апаратів і збірок</span></div>
     <div class="reveal"><b data-n="1000" data-s="+">0</b><span>об'єктів, що руйнуються</span></div>
-    <div class="reveal"><b data-n="60" data-s=" FPS">0</b><span>плавна фізика в v1.3</span></div>
+    <div class="reveal"><b data-n="60" data-s=" FPS">0</b><span>плавна фізика в v1.4</span></div>
   </div>
 </section>
 
 <section class="final">
   <div class="wrap">
-    <h2 class="reveal">Оновлення 1.3 вже чекає</h2>
-    <p class="sub reveal" style="margin-inline:auto">Обери пристрій, завантажуй версію 1.3 для ПК або Android та приєднуйся до нашого Телеграму.</p>
+    <h2 class="reveal">Оновлення 1.4 вже чекає</h2>
+    <p class="sub reveal" style="margin-inline:auto">Обери пристрій, завантажуй версію 1.4 для ПК або Android та приєднуйся до нашого Телеграму.</p>
     <div class="final-actions reveal">
-      <button class="btn dl-pulse" data-dl type="button">Завантажити v1.3</button>
+      <button class="btn dl-pulse" data-dl type="button">Завантажити v1.4</button>
       <a class="btn tg-btn" href="https://t.me/dron_simulator" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.48-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.46 3.73-1.46.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
         Наш Телеграм (t.me/dron_simulator)
       </a>
     </div>
   </div>
 </section>
 
-<footer>© 2026 ColdWar: Wing's of Future • Версія 1.3 • <a href="https://t.me/dron_simulator" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc">t.me/dron_simulator</a>. Усі права захищені.</footer>
+<footer>© 2026 ColdWar: Wing's of Future • Версія 1.4 • <a href="https://t.me/dron_simulator" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc">t.me/dron_simulator</a>. Усі права захищені.</footer>
 
 <!-- МОДАЛКА АВТОРИЗАЦІЇ -->
 <div class="modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="at">
@@ -1208,31 +1212,31 @@ footer{content-visibility:auto;contain-intrinsic-size:1px 120px}
   </div>
 </div>
 
-<!-- МОДАЛКА ВИБОРУ ПЛАТФОРМИ (ВЕРСІЯ 1.3) -->
+<!-- МОДАЛКА ВИБОРУ ПЛАТФОРМИ (ВЕРСІЯ 1.4) -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
   <div class="box">
     <button class="x" id="close" aria-label="Закрити">&times;</button>
-    <h3 id="mt">Завантажити ColdWar: Wing's of Future v1.3</h3>
-    <p>Оновлення 1.3 вже у грі! Обери свій пристрій, і ми завантажимо свіжу версію 1.3.</p>
+    <h3 id="mt">Завантажити ColdWar: Wing's of Future v1.4</h3>
+    <p>Оновлення 1.4 вже у грі! Обери свій пристрій, і ми завантажимо свіжу версію 1.4.</p>
     <div class="opts">
       <button class="opt" data-platform="pc" type="button">
         <svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="25" rx="3"/><path d="M17 41h14M24 33v8"/></svg>
-        ПК<small>Windows • v1.3</small>
+        ПК<small>Windows • v1.4</small>
       </button>
       <button class="opt" data-platform="mobile" type="button">
         <svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M21 38h6"/></svg>
-        Телефон<small>Android • v1.3</small>
+        Телефон<small>Android • v1.4</small>
       </button>
     </div>
-    <div class="thanks" id="thanks">Завантаження версії 1.3 почалося. Дякуємо!</div>
+    <div class="thanks" id="thanks">Завантаження версії 1.4 почалося. Дякуємо!</div>
   </div>
 </div>
 
 <script>
-/* ====== ПОСИЛАННЯ НА ФАЙЛИ ВЕРСІЇ 1.3 ====== */
+/* ====== ПОСИЛАННЯ НА ФАЙЛИ ВЕРСІЇ 1.4 ====== */
 const FILES = {
-  pc:     "https://github.com/citybreak-dev/CITYBREAK/releases/download/v1.3/Dron.Simulator.PC.exe",
-  mobile: "https://github.com/citybreak-dev/CITYBREAK/releases/download/v1.3/Dron.Simulator.Mobile.apk"
+  pc:     "https://github.com/citybreak-dev/CITYBREAK/releases/download/v1.4/Dron.Simulator.PC.exe",
+  mobile: "https://github.com/citybreak-dev/CITYBREAK/releases/download/v1.4/Dron.Simulator.Mobile.apk"
 };
 
 /* ====== АДМІН-АКАУНТ ====== */
@@ -1248,38 +1252,46 @@ const NEWS_STORAGE_KEY = "dron_simulator_news_cache_v13";
 const SESSION_KEY = "dron_simulator_admin_auth_v1";
 
 const DEFAULT_NEWS = [
-  {
-    id: "n-13-live",
-    date: "05.12.2026",
-    tag: "LIVE • ОНОВЛЕННЯ 1.3",
-    type: "hot",
-    anim13: true,
-    title: "Оновлення 1.3 — Будинок новин, будівництво апаратів і нові можливості!",
-    text: "Реліз 1.3 вже вийшов! Ми додали у місто Будинок новин зі свіжими зведеннями, відкрили будівництво літальних апаратів під власний стиль гри та ще сильніше прокачали політ і фізику.",
-    highlights: [
-      "Будинок новин: новий медіацентр у місті зі зведеннями подій та орієнтиром для пілотів.",
-      "Будівництво літальних апаратів: збирай власні дрони, БПЛА та літаки — поєднуй рами, приводи та модулі.",
-      "Лише літальні апарати: повний фокус на авіації, маневрах і зимових вильотах.",
-      "Оптимізація 1.3: плавніша робота на ПК та Android під час активних сцен."
-    ]
-  },
-  {
-    id: "n-12",
-    date: "02.12.2026",
-    tag: "Версія 1.2",
-    type: "hot",
-    title: "Зимовий патч 1.2 — сніг, фізика та базові оновлення",
-    text: "У v1.2 ми заклали зимову атмосферу, снігопад і оновлену фізику руйнувань, на які спирається нинішнє оновлення 1.3."
-  },
-  {
-    id: "n-10",
-    date: "29.11.2026",
-    tag: "Інфо",
-    type: "info",
-    title: "Завантаження для ПК та Android прямо на сайті",
-    text: "Тисни «Завантажити v1.3», обирай Windows або Android та встановлюй актуальну версію гри."
-  }
-];
+    {
+      id: 'release-1-4',
+      cat: 'patch',
+      tag: 'Реліз 1.4 • Вже доступно',
+      date: 'Грудень 2026',
+      title: 'Оновлення 1.4 вже вийшло: арктичний полігон, нові дрони та плавність',
+      body: 'Зустрічайте оновлення 1.4 для ColdWar: Wing\'s of Future! Нові повітряні місії над крижаними каньйонами, точніший відгук керування та оптимізація без зайвих лагів.',
+      bullets: [
+        'Повністю актуальна збірка v1.4 у репозиторії для ПК та Android',
+        'Покращена стабільність і чутливість апаратів у складних умовах',
+        'Важливо для Android: перед встановленням видаліть стару версію Drone Simulator'
+      ]
+    },
+    {
+      id: 'android-warning-1-4',
+      cat: 'info',
+      tag: 'Важливо • Android',
+      date: 'Грудень 2026',
+      title: 'Перед встановленням 1.4 на телефон видаліть «Drone Simulator»',
+      body: 'Щоб уникнути конфлікту підписів і зайвих файлів на пристрої, спочатку видаліть попередню версію гри під назвою Drone Simulator, а потім завантажте актуальний v1.4.',
+      bullets: [
+        'Видаліть старий додаток Drone Simulator з памʼяті телефону',
+        'При натисканні «Android» відкриється вікно попередження з таймером 5 секунд',
+        'Після 5 секунд стає активною кнопка «Окей» для переходу до завантаження v1.4'
+      ]
+    },
+    {
+      id: 'perf-1-4',
+      cat: 'patch',
+      tag: 'Оптимізація 1.4',
+      date: 'Грудень 2026',
+      title: 'Плавний сайт і менше навантаження під час перегляду ангара',
+      body: 'Ми прибрали важкі фонові ефекти, що могли пригальмовувати на слабших екранах, і додали інтерактивний підбір конфігурації апарата для v1.4.',
+      bullets: [
+        'Легкий рендер без лагів та зайвого споживання ресурсів',
+        'Інтерактивний конструктор апарата для швидкого порівняння характеристик',
+        'Швидкий доступ до завантаження та Telegram-каналу проєкту'
+      ]
+    }
+  ];
 
 function loadCachedNews(){
   try{
@@ -1376,7 +1388,7 @@ function todayStr(){
   addEventListener("scroll", checkScroll, {passive: true});
 })();
 
-/* Динамічний ротатор оголошень 1.3 */
+/* Динамічний ротатор оголошень 1.4 */
 (function(){
   const slides = Array.from(document.querySelectorAll("[data-slide]"));
   if(!slides.length) return;
@@ -1399,7 +1411,7 @@ function todayStr(){
   start();
 })();
 
-/* Фільтр карток розділу 1.3 + світовий підсвіт курсора */
+/* Фільтр карток розділу 1.4 + світовий підсвіт курсора */
 (function(){
   const tabs = document.querySelectorAll("[data-v13-filter]");
   const cards = document.querySelectorAll(".feature-card");
@@ -1426,11 +1438,11 @@ function todayStr(){
   });
 })();
 
-/* Інтерактивний превью-конструктор літальних апаратів 1.3 */
+/* Інтерактивний превью-конструктор літальних апаратів 1.4 */
 (function(){
   const frames = {
     scout:   { name: "«Стріла-13»",  cls: "ШВИДКИЙ ДРОН",       speed: 92, power: 48, armor: 58, desc: "Легка рама для стрімких польотів, маневрів між будівлями та швидкої розвідки біля Будинку новин." },
-    cruiser: { name: "«Вектор-13»", cls: "КРИЛАТИЙ АПАРАТ",    speed: 82, power: 72, armor: 74, desc: "Збалансована повітряна збірка 1.3: добре тримає курс, не боїться зимового вітру та впевнено літає над містом." },
+    cruiser: { name: "«Вектор-13»", cls: "КРИЛАТИЙ АПАРАТ",    speed: 82, power: 72, armor: 74, desc: "Збалансована повітряна збірка 1.4: добре тримає курс, не боїться зимового вітру та впевнено літає над містом." },
     titan:   { name: "«Молот-13»",  cls: "УДАРНИЙ БПЛА",        speed: 56, power: 96, armor: 90, desc: "Посилений літальний апарат з високою тягою для жорстких ударів, руйнувань та вибухових сценаріїв." }
   };
   const drives = {
@@ -1548,17 +1560,17 @@ function todayStr(){
         ? `<ul class="patch-list">${item.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>`
         : "";
       return `
-      <article class="news-card reveal in${is13 ? " live-13" : ""}">
+      <article class="news-card reveal in${is13 ? " live-14" : ""}">
         <div class="news-meta">
           <span class="tag ${item.type === "info" ? "info" : ""}">${esc(item.tag)}</span>
-          ${is13 ? `<span class="live-pill"><i class="live-dot"></i>ОНОВЛЕННЯ 1.3</span>` : ""}
+          ${is13 ? `<span class="live-pill"><i class="live-dot"></i>ОНОВЛЕННЯ 1.4</span>` : ""}
           <time>${esc(item.date)}</time>
         </div>
         <h3>${esc(item.title)}</h3>
         <p>${esc(item.text)}</p>
         ${listHtml}
         <div class="card-foot">
-          <span style="font-size:.78rem;color:var(--mute)">ColdWar: Wing's of Future • Актуальна гілка v1.3</span>
+          <span style="font-size:.78rem;color:var(--mute)">ColdWar: Wing's of Future • Актуальна гілка v1.4</span>
           <button class="del-btn" data-del="${esc(item.id)}" type="button">Видалити</button>
         </div>
       </article>
@@ -1626,7 +1638,7 @@ function todayStr(){
     e.preventDefault();
     if(!isAdmin) return;
     const title = document.getElementById("n-title")?.value.trim() || "";
-    const tag = document.getElementById("n-tag")?.value.trim() || "Оновлення 1.3";
+    const tag = document.getElementById("n-tag")?.value.trim() || "Оновлення 1.4";
     const type = document.getElementById("n-type")?.value === "info" ? "info" : "hot";
     const date = document.getElementById("n-date")?.value.trim() || todayStr();
     const text = document.getElementById("n-text")?.value.trim() || "";
@@ -1724,8 +1736,8 @@ function todayStr(){
   const btns = document.querySelectorAll("[data-garage-mode]");
 
   const info = {
-    all:    "<b>Режим: Усі апарати.</b> Лише літальні апарати та їх будівництво у версії 1.3 для ПК та Android.",
-    drones: "<b>Режим: Дрони та збірка (v1.3).</b> Кастомне будівництво апаратів, FPV-дрони та квадрокоптери.",
+    all:    "<b>Режим: Усі апарати.</b> Лише літальні апарати та їх будівництво у версії 1.4 для ПК та Android.",
+    drones: "<b>Режим: Дрони та збірка (v1.4).</b> Кастомне будівництво апаратів, FPV-дрони та квадрокоптери.",
     wings:  "<b>Режим: Літаки та БПЛА.</b> Крилаті апарати для швидких маршрутів у зимовому небі.",
     heavy:  "<b>Режим: Ударні апарати.</b> Посилені літальні платформи для максимальних руйнувань."
   };
@@ -1736,7 +1748,7 @@ function todayStr(){
       btn.classList.add("active");
       const mode = btn.getAttribute("data-garage-mode") || "all";
       if(banner){
-        banner.innerHTML = `<span>${info[mode] || info.all}</span><span>v1.3 READY</span>`;
+        banner.innerHTML = `<span>${info[mode] || info.all}</span><span>v1.4 READY</span>`;
       }
       cards.forEach(c => {
         const cats = (c.getAttribute("data-cat") || "").split(" ");
@@ -1854,7 +1866,7 @@ function todayStr(){
   w.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
 })();
 
-/* Модалка + завантаження версії 1.3 */
+/* Модалка + завантаження версії 1.4 */
 (function(){
   const m=document.getElementById('modal'),t=document.getElementById('thanks');
   const open=()=>{t.classList.remove('show');m.classList.add('open');document.body.style.overflow='hidden'};
@@ -1869,8 +1881,8 @@ function todayStr(){
     window.open(url, '_blank', 'noopener,noreferrer');
 
     t.textContent=plat==='mobile'
-      ? "Завантаження ColdWar: Wing's of Future v1.3 для Android почалося!"
-      : "Завантаження ColdWar: Wing's of Future v1.3 для ПК почалося!";
+      ? "Завантаження ColdWar: Wing's of Future v1.4 для Android почалося!"
+      : "Завантаження ColdWar: Wing's of Future v1.4 для ПК почалося!";
     t.classList.add('show');
     setTimeout(close,2200);
   }));
@@ -1958,7 +1970,7 @@ function todayStr(){
 
   let pointerX = 0, pointerY = 0;
   addEventListener('pointermove', e => {
-    if(!reduce && false) bursts.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*1.3,vy:Math.random()*.8,r:1.1+Math.random()*1.7,life:.75,color:'#cfefff'});
+    if(!reduce && false) bursts.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*1.4,vy:Math.random()*.8,r:1.1+Math.random()*1.7,life:.75,color:'#cfefff'});
     const nx = (e.clientX / Math.max(1, innerWidth) - 0.5);
     const ny = (e.clientY / Math.max(1, innerHeight) - 0.5);
     pointerX = nx * 18;
@@ -2038,3 +2050,4 @@ new IntersectionObserver(e=>h.classList.toggle('paused',!e[0].isIntersecting)).o
 </script>
 </body>
 </html>
+Оброблено й проаналізовано в коді
